@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Lista de Vuelos</title></head>
+<body>
+<h1>Lista de Vuelos</h1>
+<a href="{% url 'flight_create' %}">Registrar vuelo</a> |
+<a href="{% url 'flight_stats' %}">Ver estadísticas</a>
+<ul>
+    {% for flight in flights %}
+        <li>{{ flight.name }} - {{ flight.type }} - ${{ flight.price }}</li>
+    {% empty %}
+        <li>No hay vuelos registrados.</li>
+    {% endfor %}
+</ul>
+</body>
+</html>
